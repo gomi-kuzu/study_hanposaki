@@ -27,13 +27,13 @@ class KoopmanMatrixCompression(Scene):
         # ============================================================
         # Part 1: 前回の復習と今回の目標
         # ============================================================
-        subtitle = Text("復習：前回のポイントと今回の目標", font_size=27, color=BLUE)
+        subtitle = Text("復習：前の動画のポイントと今回の目標", font_size=27, color=BLUE)
         subtitle.next_to(title, DOWN)
         self.play(Write(subtitle), run_time=0.6)
         self.wait(0.3)
 
         rv1 = VGroup(
-            Text("前回：データ行列", color=WHITE, font_size=25),
+            Text("データ行列", color=WHITE, font_size=25),
             MathTex(r"\Psi_X", color=GOLD, font_size=36),
             Text("を（縦に並べたベクトルとみて）テンソル・トレイン形式で圧縮した",
                  color=WHITE, font_size=25),
@@ -194,11 +194,11 @@ class KoopmanMatrixCompression(Scene):
         self.wait(0.3)
 
         nd1 = VGroup(
-            Text("仮に", color=WHITE, font_size=25),
-            MathTex(r"\Psi_Y", color=BLUE_B, font_size=36),
-            Text("と", color=WHITE, font_size=25),
-            MathTex(r"\Psi_X^{+}", color=ORANGE, font_size=36),
-            Text("がそれぞれテンソル・トレイン形式で得られたとすると…",
+            # Text("仮に", color=WHITE, font_size=25),
+            # MathTex(r"\Psi_Y", color=BLUE_B, font_size=36),
+            # Text("と", color=WHITE, font_size=25),
+            # MathTex(r"\Psi_X^{+}", color=ORANGE, font_size=36),
+            Text("データ行列のテンソル・トレイン形式を得ることができるとすると…",
                  color=WHITE, font_size=25),
         ).arrange(RIGHT, buff=0.12)
         self.fit(nd1)
@@ -211,12 +211,12 @@ class KoopmanMatrixCompression(Scene):
             return VGroup(tag, left, arr, right).arrange(RIGHT, buff=0.22)
 
         it1 = item(
-            "①", TEAL,
+            "・", WHITE,
             Text("テンソル・トレイン形式どうしの積が必要", color=WHITE, font_size=24),
             Text("教科書「テンソル・トレイン形式の積」", color=TEAL, font_size=24),
         )
         it2 = item(
-            "②", GREEN,
+            "・", WHITE,
             VGroup(
                 MathTex(r"\Psi_Y", color=BLUE_B, font_size=34),
                 Text("の TT 形式", color=WHITE, font_size=24),
@@ -225,11 +225,11 @@ class KoopmanMatrixCompression(Scene):
                 Text("辞書関数の入力を", color=WHITE, font_size=24),
                 MathTex(r"\{\boldsymbol{x}_n\} \to \{\boldsymbol{y}_n\}", color=GREEN,
                         font_size=32),
-                Text("に変えるだけ（前回と同じ）", color=WHITE, font_size=24),
+                Text("に変えるだけ", color=WHITE, font_size=24),
             ).arrange(RIGHT, buff=0.1),
         )
         it3 = item(
-            "③", ORANGE,
+            "・", WHITE,
             VGroup(
                 MathTex(r"\Psi_X^{+}", color=ORANGE, font_size=34),
                 Text("の TT 形式", color=WHITE, font_size=24),
@@ -254,7 +254,7 @@ class KoopmanMatrixCompression(Scene):
         self.wait(0.4)
 
         nd2 = VGroup(
-            Text("残る課題：", color=GOLD, font_size=26, weight=BOLD),
+            Text("大きな課題：", color=GOLD, font_size=26, weight=BOLD),
             MathTex(r"\Psi_X^{+}", color=GOLD, font_size=38),
             Text("のテンソル・トレイン形式を得ること", color=GOLD, font_size=26, weight=BOLD),
         ).arrange(RIGHT, buff=0.12)
@@ -266,142 +266,142 @@ class KoopmanMatrixCompression(Scene):
         self.play(FadeOut(nd1), FadeOut(items), FadeOut(mk1), FadeOut(mk2), FadeOut(nd2))
         self.wait(0.3)
 
-        # ============================================================
-        # Part 4: 部品① テンソル・トレイン形式の積
-        # ============================================================
-        subtitle4 = Text("部品①：テンソル・トレイン形式の積", font_size=28, color=TEAL)
-        subtitle4.next_to(title, DOWN)
-        self.play(Transform(subtitle, subtitle4), run_time=0.5)
-        self.wait(0.3)
+        # # ============================================================
+        # # Part 4: 部品① テンソル・トレイン形式の積
+        # # ============================================================
+        # subtitle4 = Text("部品①：テンソル・トレイン形式の積", font_size=28, color=TEAL)
+        # subtitle4.next_to(title, DOWN)
+        # self.play(Transform(subtitle, subtitle4), run_time=0.5)
+        # self.wait(0.3)
 
-        pr1 = VGroup(
-            Text("教科書にならい", color=WHITE, font_size=24),
-            MathTex(r"\boldsymbol{\psi}_Y \to \boldsymbol{q},\quad "
-                    r"\boldsymbol{\psi}_X^{+} \to \boldsymbol{p}^{\top}",
-                    color=WHITE, font_size=34),
-            Text("と書くと", color=WHITE, font_size=24),
-        ).arrange(RIGHT, buff=0.15)
-        self.fit(pr1)
-        pr1.shift(UP * 1.95)
-        self.play(Write(pr1), run_time=0.9)
+        # pr1 = VGroup(
+        #     Text("教科書にならい", color=WHITE, font_size=24),
+        #     MathTex(r"\boldsymbol{\psi}_Y \to \boldsymbol{q},\quad "
+        #             r"\boldsymbol{\psi}_X^{+} \to \boldsymbol{p}^{\top}",
+        #             color=WHITE, font_size=34),
+        #     Text("と書くと", color=WHITE, font_size=24),
+        # ).arrange(RIGHT, buff=0.15)
+        # self.fit(pr1)
+        # pr1.shift(UP * 1.95)
+        # self.play(Write(pr1), run_time=0.9)
 
-        eq_q = MathTex(
-            r"\boldsymbol{q} = \sum_{r'_1=1}^{R'_1}\cdots\sum_{r'_D=1}^{R'_D}"
-            r"\boldsymbol{q}^{(1)}_{1,:,r'_1}\otimes\cdots\otimes"
-            r"\boldsymbol{q}^{(D+1)}_{r'_D,:,1}",
-            font_size=36, color=BLUE_B,
-        )
-        eq_q.shift(UP * 0.85)
-        eq_p = MathTex(
-            r"\boldsymbol{p}^{\top} = \sum_{r_1=1}^{R_1}\cdots\sum_{r_D=1}^{R_D}"
-            r"\big(\boldsymbol{p}^{(1)}_{1,:,r_1}\big)^{\top}\otimes\cdots\otimes"
-            r"\big(\boldsymbol{p}^{(D+1)}_{r_D,:,1}\big)^{\top}",
-            font_size=36, color=ORANGE,
-        )
-        eq_p.shift(DOWN * 0.45)
-        self.play(Write(eq_q), run_time=1.2)
-        self.play(Write(eq_p), run_time=1.2)
-        self.wait(0.5)
+        # eq_q = MathTex(
+        #     r"\boldsymbol{q} = \sum_{r'_1=1}^{R'_1}\cdots\sum_{r'_D=1}^{R'_D}"
+        #     r"\boldsymbol{q}^{(1)}_{1,:,r'_1}\otimes\cdots\otimes"
+        #     r"\boldsymbol{q}^{(D+1)}_{r'_D,:,1}",
+        #     font_size=36, color=BLUE_B,
+        # )
+        # eq_q.shift(UP * 0.85)
+        # eq_p = MathTex(
+        #     r"\boldsymbol{p}^{\top} = \sum_{r_1=1}^{R_1}\cdots\sum_{r_D=1}^{R_D}"
+        #     r"\big(\boldsymbol{p}^{(1)}_{1,:,r_1}\big)^{\top}\otimes\cdots\otimes"
+        #     r"\big(\boldsymbol{p}^{(D+1)}_{r_D,:,1}\big)^{\top}",
+        #     font_size=36, color=ORANGE,
+        # )
+        # eq_p.shift(DOWN * 0.45)
+        # self.play(Write(eq_q), run_time=1.2)
+        # self.play(Write(eq_p), run_time=1.2)
+        # self.wait(0.5)
 
-        prop = VGroup(
-            Text("クロネッカー積の性質", color=WHITE, font_size=22),
-            MathTex(
-                r"(\boldsymbol{a}\otimes\boldsymbol{b})"
-                r"(\boldsymbol{c}^{\top}\otimes\boldsymbol{d}^{\top})"
-                r"= (\boldsymbol{a}\boldsymbol{c}^{\top})\otimes(\boldsymbol{b}\boldsymbol{d}^{\top})",
-                color=YELLOW, font_size=34,
-            ),
-        ).arrange(RIGHT, buff=0.3)
-        self.fit(prop)
-        prop.shift(DOWN * 1.75)
-        self.play(Write(prop), run_time=1.0)
-        pr2 = Text(
-            "を使うと、因子ごとに掛け算できる（28.1 節の式 (28.9) のあたり）",
-            color=WHITE, font_size=23,
-        )
-        pr2.shift(DOWN * 2.55)
-        self.fit(pr2)
-        self.play(Write(pr2), run_time=0.8)
-        self.wait(1.8)
+        # prop = VGroup(
+        #     Text("クロネッカー積の性質", color=WHITE, font_size=22),
+        #     MathTex(
+        #         r"(\boldsymbol{a}\otimes\boldsymbol{b})"
+        #         r"(\boldsymbol{c}^{\top}\otimes\boldsymbol{d}^{\top})"
+        #         r"= (\boldsymbol{a}\boldsymbol{c}^{\top})\otimes(\boldsymbol{b}\boldsymbol{d}^{\top})",
+        #         color=YELLOW, font_size=34,
+        #     ),
+        # ).arrange(RIGHT, buff=0.3)
+        # self.fit(prop)
+        # prop.shift(DOWN * 1.75)
+        # self.play(Write(prop), run_time=1.0)
+        # pr2 = Text(
+        #     "を使うと、因子ごとに掛け算できる（28.1 節の式 (28.9) のあたり）",
+        #     color=WHITE, font_size=23,
+        # )
+        # pr2.shift(DOWN * 2.55)
+        # self.fit(pr2)
+        # self.play(Write(pr2), run_time=0.8)
+        # self.wait(1.8)
 
-        self.play(FadeOut(pr1), FadeOut(eq_q), FadeOut(eq_p), FadeOut(prop), FadeOut(pr2))
+        # self.play(FadeOut(pr1), FadeOut(eq_q), FadeOut(eq_p), FadeOut(prop), FadeOut(pr2))
 
-        pr3 = Text("因子ごとに掛け算すると（教科書の式 (29.25)）", color=WHITE, font_size=24)
-        pr3.shift(UP * 1.95)
-        self.fit(pr3)
-        self.play(Write(pr3), run_time=0.7)
+        # pr3 = Text("因子ごとに掛け算すると（教科書の式 (29.25)）", color=WHITE, font_size=24)
+        # pr3.shift(UP * 1.95)
+        # self.fit(pr3)
+        # self.play(Write(pr3), run_time=0.7)
 
-        eq_s = MathTex(
-            r"\boldsymbol{q}\,\boldsymbol{p}^{\top} = "
-            r"\sum_{r'_1}\cdots\sum_{r'_D}\sum_{r_1}\cdots\sum_{r_D}"
-            r"&\Big[\boldsymbol{q}^{(1)}_{1,:,r'_1}"
-            r"\big(\boldsymbol{p}^{(1)}_{1,:,r_1}\big)^{\top}\Big]\otimes\cdots \\"
-            r"&\cdots\otimes\Big[\boldsymbol{q}^{(D+1)}_{r'_D,:,1}"
-            r"\big(\boldsymbol{p}^{(D+1)}_{r_D,:,1}\big)^{\top}\Big]",
-            font_size=34, color=YELLOW,
-        )
-        self.fit(eq_s)
-        eq_s.next_to(pr3, DOWN, buff=0.35)
-        self.play(Write(eq_s), run_time=1.8)
-        self.wait(0.5)
+        # eq_s = MathTex(
+        #     r"\boldsymbol{q}\,\boldsymbol{p}^{\top} = "
+        #     r"\sum_{r'_1}\cdots\sum_{r'_D}\sum_{r_1}\cdots\sum_{r_D}"
+        #     r"&\Big[\boldsymbol{q}^{(1)}_{1,:,r'_1}"
+        #     r"\big(\boldsymbol{p}^{(1)}_{1,:,r_1}\big)^{\top}\Big]\otimes\cdots \\"
+        #     r"&\cdots\otimes\Big[\boldsymbol{q}^{(D+1)}_{r'_D,:,1}"
+        #     r"\big(\boldsymbol{p}^{(D+1)}_{r_D,:,1}\big)^{\top}\Big]",
+        #     font_size=34, color=YELLOW,
+        # )
+        # self.fit(eq_s)
+        # eq_s.next_to(pr3, DOWN, buff=0.35)
+        # self.play(Write(eq_s), run_time=1.8)
+        # self.wait(0.5)
 
-        pn1 = Text(
-            "・各 [ ] の中は「列ベクトル × 行ベクトル」＝ 小さな行列",
-            color=WHITE, font_size=23,
-        )
-        pn2 = VGroup(
-            Text("・つなぎの添字は組", color=WHITE, font_size=23),
-            MathTex(r"(r'_d, r_d)", color=TEAL, font_size=32),
-            Text("→ まとめて", color=WHITE, font_size=23),
-            MathTex(r"\tilde{r}_d = 1, \dots, \tilde{R}_d = R'_d \times R_d", color=TEAL,
-                    font_size=32),
-        ).arrange(RIGHT, buff=0.1)
-        pn3 = Text(
-            "・和の数（＝記憶すべき要素数）がかなり増える → メモリ使用量に注意",
-            color=RED, font_size=23,
-        )
-        pnotes = VGroup(pn1, pn2, pn3).arrange(DOWN, buff=0.22, aligned_edge=LEFT)
-        self.fit(pnotes)
-        pnotes.shift(DOWN * 1.0)
-        for row in pnotes:
-            self.play(Write(row), run_time=0.8)
-            self.wait(0.2)
-        self.wait(1.2)
+        # pn1 = Text(
+        #     "・各 [ ] の中は「列ベクトル × 行ベクトル」＝ 小さな行列",
+        #     color=WHITE, font_size=23,
+        # )
+        # pn2 = VGroup(
+        #     Text("・つなぎの添字は組", color=WHITE, font_size=23),
+        #     MathTex(r"(r'_d, r_d)", color=TEAL, font_size=32),
+        #     Text("→ まとめて", color=WHITE, font_size=23),
+        #     MathTex(r"\tilde{r}_d = 1, \dots, \tilde{R}_d = R'_d \times R_d", color=TEAL,
+        #             font_size=32),
+        # ).arrange(RIGHT, buff=0.1)
+        # pn3 = Text(
+        #     "・和の数（＝記憶すべき要素数）がかなり増える → メモリ使用量に注意",
+        #     color=RED, font_size=23,
+        # )
+        # pnotes = VGroup(pn1, pn2, pn3).arrange(DOWN, buff=0.22, aligned_edge=LEFT)
+        # self.fit(pnotes)
+        # pnotes.shift(DOWN * 1.0)
+        # for row in pnotes:
+        #     self.play(Write(row), run_time=0.8)
+        #     self.wait(0.2)
+        # self.wait(1.2)
 
-        self.play(FadeOut(pnotes))
-        pn4 = Text(
-            "最後に、データ番号の添字について（対角成分の）和をとれば行列積になる",
-            color=WHITE, font_size=24,
-        )
-        pn4.shift(DOWN * 0.7)
-        self.fit(pn4)
-        pn4_eq = MathTex(
-            r"s^{(D+1)}_{\tilde{r}_D, 1} = \sum_{n=1}^{N} s^{(D+1)}_{\tilde{r}_D, n, n, 1}",
-            font_size=40, color=GOLD,
-        )
-        pn4_eq.shift(DOWN * 1.75)
-        pn4_tag = Text("(29.30)", color=GRAY, font_size=20).next_to(pn4_eq, RIGHT, buff=0.4)
-        self.play(Write(pn4), run_time=0.9)
-        self.play(Write(pn4_eq), FadeIn(pn4_tag), run_time=1.0)
-        pn5 = Text(
-            "→ データ番号が消え、クープマン行列（の形）が得られる",
-            color=GREEN, font_size=24, weight=BOLD,
-        )
-        pn5.shift(DOWN * 2.75)
-        self.fit(pn5)
-        self.play(Write(pn5), run_time=0.8)
-        self.wait(2.0)
+        # self.play(FadeOut(pnotes))
+        # pn4 = Text(
+        #     "最後に、データ番号の添字について（対角成分の）和をとれば行列積になる",
+        #     color=WHITE, font_size=24,
+        # )
+        # pn4.shift(DOWN * 0.7)
+        # self.fit(pn4)
+        # pn4_eq = MathTex(
+        #     r"s^{(D+1)}_{\tilde{r}_D, 1} = \sum_{n=1}^{N} s^{(D+1)}_{\tilde{r}_D, n, n, 1}",
+        #     font_size=40, color=GOLD,
+        # )
+        # pn4_eq.shift(DOWN * 1.75)
+        # pn4_tag = Text("(29.30)", color=GRAY, font_size=20).next_to(pn4_eq, RIGHT, buff=0.4)
+        # self.play(Write(pn4), run_time=0.9)
+        # self.play(Write(pn4_eq), FadeIn(pn4_tag), run_time=1.0)
+        # pn5 = Text(
+        #     "→ データ番号が消え、クープマン行列（の形）が得られる",
+        #     color=GREEN, font_size=24, weight=BOLD,
+        # )
+        # pn5.shift(DOWN * 2.75)
+        # self.fit(pn5)
+        # self.play(Write(pn5), run_time=0.8)
+        # self.wait(2.0)
 
-        self.play(
-            FadeOut(pr3), FadeOut(eq_s), FadeOut(pn4), FadeOut(pn4_eq),
-            FadeOut(pn4_tag), FadeOut(pn5),
-        )
-        self.wait(0.3)
+        # self.play(
+        #     FadeOut(pr3), FadeOut(eq_s), FadeOut(pn4), FadeOut(pn4_eq),
+        #     FadeOut(pn4_tag), FadeOut(pn5),
+        # )
+        # self.wait(0.3)
 
         # ============================================================
         # Part 5: 部品② 疑似逆行列のアイデア（18話の復習）
         # ============================================================
-        subtitle5 = Text("部品②：疑似逆行列をどう作る？（18話の復習）", font_size=28, color=ORANGE)
+        subtitle5 = Text("疑似逆行列をどう作る？", font_size=28, color=ORANGE)
         subtitle5.next_to(title, DOWN)
         self.play(Transform(subtitle, subtitle5), run_time=0.5)
         self.wait(0.3)
@@ -415,7 +415,7 @@ class KoopmanMatrixCompression(Scene):
         ).arrange(RIGHT, buff=0.2)
         self.fit(pi_row)
         pi_row.shift(UP * 1.8)
-        pi_tag = Text("(29.28)", color=GRAY, font_size=20).next_to(pi_row, DOWN, buff=0.1)
+        pi_tag = Text("(18話で出てきた)", color=GRAY, font_size=20).next_to(pi_row, DOWN, buff=0.1)
         pi_tag.align_to(pi_row, RIGHT)
         self.play(Write(pi_row), FadeIn(pi_tag), run_time=1.3)
         self.wait(0.5)
@@ -580,7 +580,7 @@ class KoopmanMatrixCompression(Scene):
                      font_size=42, color=WHITE)
         e6[3].set_color(YELLOW)
         e6.shift(DOWN * 2.35)
-        e6_tag = Text("（教科書の式 (29.17) の最後の特異値分解）", color=GRAY, font_size=20)
+        e6_tag = Text("（教科書の式 (29.17) の最後のSVD）", color=GRAY, font_size=20)
         e6_tag.next_to(e6, RIGHT, buff=0.3)
         self.play(Write(e6), FadeIn(e6_tag), run_time=1.0)
         sg2 = VGroup(
@@ -709,7 +709,7 @@ class KoopmanMatrixCompression(Scene):
         # ============================================================
         # Part 9: テンソルネットワーク図
         # ============================================================
-        subtitle9 = Text("おまけ：テンソルネットワーク図", font_size=28, color=TEAL)
+        subtitle9 = Text("最後に出てきたテンソルネットワーク図の概要", font_size=28, color=TEAL)
         subtitle9.next_to(title, DOWN)
         self.play(Transform(subtitle, subtitle9), run_time=0.5)
         self.wait(0.3)
@@ -741,7 +741,7 @@ class KoopmanMatrixCompression(Scene):
         summary = VGroup(
             Text("• クープマン行列の圧縮には、2つの TT 形式と、その積が必要",
                  color=WHITE, font_size=25),
-            Text("• 時間発展後のデータ行列は、入力を変えるだけで前回と同じ手順で作れる",
+            Text("• 時間発展後のデータ行列は、入力を変えるだけで前の動画と同じ手順で作れる",
                  color=WHITE, font_size=25),
             Text("• 疑似逆行列は、Σ を逆行列にすり替えて転置すれば得られる",
                  color=GOLD, font_size=25, weight=BOLD),
@@ -884,7 +884,7 @@ class KoopmanMatrixCompression(Scene):
         b1.move_to([bx[0], ys[1], 0])
         res_b = mt(r"\boldsymbol{\psi}_Y", 36, BLUE_B).move_to([rx, ys[1], 0])
         lab_b = VGroup(tx("データ行列", 20, BLUE_B)).move_to([lx, ys[1], 0])
-        b_note = tx("（前回と同じ手順）", 18, GRAY).move_to([(bx[1] + bx[2]) / 2, ys[1] + 0.25, 0])
+        b_note = tx("（前の動画と同じ手順）", 18, GRAY).move_to([(bx[1] + bx[2]) / 2, ys[1] + 0.25, 0])
 
         # 行3：積
         c1 = box(tx("TT 形式の積"), "(29.25)〜(29.27)", GREEN)
@@ -928,7 +928,7 @@ class KoopmanMatrixCompression(Scene):
 
         whys = [
             (grp_a, "Σ はデータ番号のコアの手前に集まっている → 逆数にして転置するだけ"),
-            (grp_b, "辞書関数の入力を変えるだけで、前回の手順がそのまま使える"),
+            (grp_b, "辞書関数の入力を変えるだけで、前の動画の手順がそのまま使える"),
             (VGroup(c1, c2), "行列積 = データ番号をそろえて掛けて和 → 積の後にデータ番号で和"),
             (c3, "和をとった最後のコアは小さいので、手前に吸収して要素数を減らす"),
         ]
