@@ -35,7 +35,7 @@ class KoopmanMatrixCompression(Scene):
         rv1 = VGroup(
             Text("データ行列", color=WHITE, font_size=25),
             MathTex(r"\Psi_X", color=GOLD, font_size=36),
-            Text("を（縦に並べたベクトルとみて）テンソル・トレイン形式で圧縮した",
+            Text("を（ベクトルに並べ直した上で）テンソル・トレイン形式で圧縮した",
                  color=WHITE, font_size=25),
         ).arrange(RIGHT, buff=0.12)
         self.fit(rv1)
@@ -166,7 +166,7 @@ class KoopmanMatrixCompression(Scene):
         ch2.shift(DOWN * 2.75)
         self.fit(ch2)
         self.play(Write(ch2), run_time=0.8)
-        self.wait(0.6)
+        self.wait(1.6)
 
         ch3 = VGroup(
             Text("どれも", color=RED, font_size=24, weight=BOLD),
@@ -198,11 +198,11 @@ class KoopmanMatrixCompression(Scene):
             # MathTex(r"\Psi_Y", color=BLUE_B, font_size=36),
             # Text("と", color=WHITE, font_size=25),
             # MathTex(r"\Psi_X^{+}", color=ORANGE, font_size=36),
-            Text("データ行列のテンソル・トレイン形式を得ることができるとすると…",
+            Text("データ行列のテンソル・トレイン形式を得ることができるならあとは…",
                  color=WHITE, font_size=25),
         ).arrange(RIGHT, buff=0.12)
         self.fit(nd1)
-        nd1.shift(UP * 1.9)
+        nd1.shift(UP * 1.8)
         self.play(Write(nd1), run_time=1.0)
 
         def item(tag_txt, tag_col, left, right):
@@ -935,7 +935,7 @@ class KoopmanMatrixCompression(Scene):
         why_txt = None
         hl = None
         for target, s in whys:
-            new_txt = Text(s, color=YELLOW, font_size=22)
+            new_txt = Text(s, color=YELLOW, font_size=24)
             self.fit(new_txt)
             new_txt.move_to(DOWN * 2.45)
             new_hl = SurroundingRectangle(target, color=YELLOW, buff=0.08)
