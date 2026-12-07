@@ -544,7 +544,7 @@ class TensorTrainEfficientComputation(Scene):
             line = Line(edge(i, RIGHT), edge(i + 1, LEFT), color=WHITE, stroke_width=3)
             bonds.append(line)
             bond_group.add(line)
-            lab = MathTex(bond_tex[i], font_size=26, color=TEAL)
+            lab = MathTex(bond_tex[i], font_size=30, color=TEAL)
             lab.next_to(line, UP, buff=0.12)
             bond_labels.add(lab)
 
@@ -556,7 +556,7 @@ class TensorTrainEfficientComputation(Scene):
             top = RIGHT * xs[i] + DOWN * radius
             leg = Line(top, top + DOWN * 0.55, color=WHITE, stroke_width=3)
             legs.add(leg)
-            lab = MathTex(tex, font_size=26, color=GOLD)
+            lab = MathTex(tex, font_size=30, color=GOLD)
             lab.next_to(leg, DOWN, buff=0.1)
             leg_labels.add(lab)
 
@@ -674,14 +674,14 @@ class TensorTrainEfficientComputation(Scene):
         note = Text("（つなぎの次元は最初はすべて N）", font_size=20, color=GRAY)
         note.next_to(train, UP, buff=0.3)
         self.play(FadeIn(note), run_time=0.4)
-        self.wait(0.4)
+        self.wait(1.4)
 
         sweep_y = cores[0].get_center()[1] + 1.05
         sweep = Arrow(
             [train.get_left()[0], sweep_y, 0], [train.get_right()[0], sweep_y, 0],
             color=PURPLE, buff=0, stroke_width=6,
         )
-        sweep_txt = Text("左から順に", font_size=22, color=PURPLE)
+        sweep_txt = Text("左から順に", font_size=24, color=PURPLE)
         sweep_txt.next_to(sweep, UP, buff=0.08)
         self.play(FadeOut(note), GrowArrow(sweep), Write(sweep_txt), run_time=0.8)
 
