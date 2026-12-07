@@ -819,7 +819,7 @@ class KoopmanMatrixCompression(Scene):
             bonds.append(line)
             bond_group.add(line)
             if bond_tex is not None and bond_tex[i] is not None:
-                lab = MathTex(bond_tex[i], font_size=26, color=TEAL)
+                lab = MathTex(bond_tex[i], font_size=30, color=TEAL)
                 lab.next_to(line, -leg_dir, buff=0.12)
                 bond_labels.add(lab)
 
