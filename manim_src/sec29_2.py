@@ -1062,45 +1062,68 @@ class KoopmanMatrixCompression(Scene):
                 g.add(MathTex(tex, font_size=22, color=GOLD).next_to(ln, DOWN, buff=0.06))
             return g
 
+        def open_legs(a, b, tex):
+            # つなぐ前：それぞれのノードから同じ添字の足が 1 本ずつ出ている状態
+            la = self.tn_leg(a, DOWN, 0.3)
+            lb = self.tn_leg(b, DOWN, 0.3)
+            return VGroup(la, lb, self.tn_idx(tex, la, DOWN, 22),
+                          self.tn_idx(tex, lb, DOWN, 22))
+
+        # 各図を (つなぐ前から残る部分, つなぐ前の足, つないだ後の線) に分ける
         diagrams = VGroup()
+        pres = []
+        posts = []
 
         # 内積
         u = self.tn_node([xs[0] - 0.5, y, 0], col)
         v = self.tn_node([xs[0] + 0.5, y, 0], col)
-        diagrams.add(VGroup(u, v, link(u, v, "i"), nm("u", u), nm("v", v)))
+        base = VGroup(u, v, nm("u", u), nm("v", v))
+        pres.append(open_legs(u, v, "i"))
+        posts.append(link(u, v, "i"))
+        diagrams.add(base)
 
         # 行列×ベクトル
         A = self.tn_node([xs[1] - 0.3, y, 0], col)
         v2 = self.tn_node([xs[1] + 0.6, y, 0], col)
         lA = self.tn_leg(A, LEFT, 0.4)
-        diagrams.add(VGroup(A, v2, lA, self.tn_idx("i", lA, LEFT, 22),
-                            link(A, v2, "j"), nm("A", A), nm("v", v2)))
+        base = VGroup(A, v2, lA, self.tn_idx("i", lA, LEFT, 22), nm("A", A), nm("v", v2))
+        pres.append(open_legs(A, v2, "j"))
+        posts.append(link(A, v2, "j"))
+        diagrams.add(base)
 
         # 行列積
         A3 = self.tn_node([xs[2] - 0.45, y, 0], col)
         B3 = self.tn_node([xs[2] + 0.45, y, 0], col)
         lA3 = self.tn_leg(A3, LEFT, 0.35)
         lB3 = self.tn_leg(B3, RIGHT, 0.35)
-        diagrams.add(VGroup(A3, B3, lA3, lB3, self.tn_idx("i", lA3, LEFT, 22),
-                            self.tn_idx("j", lB3, RIGHT, 22),
-                            link(A3, B3, "k"), nm("A", A3), nm("B", B3)))
+        base = VGroup(A3, B3, lA3, lB3, self.tn_idx("i", lA3, LEFT, 22),
+                      self.tn_idx("j", lB3, RIGHT, 22), nm("A", A3), nm("B", B3))
+        pres.append(open_legs(A3, B3, "k"))
+        posts.append(link(A3, B3, "k"))
+        diagrams.add(base)
 
         # トレース
         A4 = self.tn_node([xs[3], y, 0], col)
         lA4a = self.tn_leg(A4, LEFT, 0.35)
         lA4b = self.tn_leg(A4, RIGHT, 0.35)
+        base = VGroup(A4, lA4a, lA4b, nm("A", A4, DOWN))
+        pres.append(VGroup(self.tn_idx("i", lA4a, LEFT, 22), self.tn_idx("i", lA4b, RIGHT, 22)))
         loop = ArcBetweenPoints(lA4b.get_end(), lA4a.get_end(), angle=PI, color=WHITE,
                                 stroke_width=3)
         idx4 = MathTex("i", font_size=22, color=GOLD).next_to(loop, UP, buff=0.06)
-        diagrams.add(VGroup(A4, lA4a, lA4b, loop, idx4, nm("A", A4, DOWN)))
+        posts.append(VGroup(loop, idx4))
+        diagrams.add(base)
 
         # 外積（つながない）
         u5 = self.tn_node([xs[4] - 0.4, y, 0], col)
         v5 = self.tn_node([xs[4] + 0.4, y, 0], col)
-        lu5 = self.tn_leg(u5, DOWN, 0.35)
-        lv5 = self.tn_leg(v5, DOWN, 0.35)
-        diagrams.add(VGroup(u5, v5, lu5, lv5, self.tn_idx("i", lu5, DOWN, 22),
-                            self.tn_idx("j", lv5, DOWN, 22), nm("u", u5), nm("v", v5)))
+        lu5 = self.tn_leg(u5, DOWN, 0.3)
+        lv5 = self.tn_leg(v5, DOWN, 0.3)
+        base = VGroup(u5, v5, lu5, lv5, self.tn_idx("i", lu5, DOWN, 22),
+                      self.tn_idx("j", lv5, DOWN, 22), nm("u", u5), nm("v", v5))
+        pres.append(None)
+        posts.append(None)
+        diagrams.add(base)
 
         eqs = VGroup(
             MathTex(r"\sum_i u_i v_i", font_size=30),
@@ -1117,10 +1140,24 @@ class KoopmanMatrixCompression(Scene):
             e.set_color(YELLOW).move_to([x, -0.65, 0])
             c.move_to([x, -1.45, 0])
 
-        for d, e, c in zip(diagrams, eqs, caps):
-            self.play(FadeIn(d), Write(e), FadeIn(c), run_time=0.8)
+        hint = Text("まず各テンソルの足を描き、同じ添字の足どうしをつなぐ",
+                    color=GRAY, font_size=21)
+        self.fit(hint)
+        hint.shift(DOWN * 2.25)
+        self.play(FadeIn(hint), run_time=0.5)
+
+        for k, (d, e, c) in enumerate(zip(diagrams, eqs, caps)):
+            pre, post = pres[k], posts[k]
+            if pre is None:
+                self.play(FadeIn(d), FadeIn(c), Write(e), run_time=0.8)
+            else:
+                self.play(FadeIn(d), FadeIn(pre), FadeIn(c), run_time=0.6)
+                self.wait(0.4)
+                self.play(ReplacementTransform(pre, post), Write(e), run_time=0.9)
+                d.add(post)
             self.wait(0.3)
 
+        self.play(FadeOut(hint), run_time=0.3)
         nc2 = Text("つながっていない足 = 結果に残る添字", color=GOLD, font_size=24, weight=BOLD)
         nc2.shift(DOWN * 2.25)
         self.play(Write(nc2), run_time=0.7)
