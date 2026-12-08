@@ -40,4 +40,13 @@
 ### データ圧縮を考える（ベクトルの近似）
 <div><video controls src="https://github.com/user-attachments/assets/6804784b-d9b6-4c79-bb49-10db50ecf5ed"></video></div>
 
+# 第29話
+## 29.1
+### テンソル・トレイン形式とはって話
+<div><video controls src="https://github.com/user-attachments/assets/e328fe74-2fd6-4249-8855-80ba99b05395"></video></div>
+
+## 29.2
+### クープマン行列を圧縮する話
+<div><video controls src="https://github.com/user-attachments/assets/7d57a01d-0d44-4e55-8f42-868ef643f11b"></video></div>
+
 <!-- <div><video controls src=""></video></div> -->
