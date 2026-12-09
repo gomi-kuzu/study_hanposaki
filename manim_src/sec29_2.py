@@ -1354,9 +1354,131 @@ class KoopmanMatrixCompression(Scene):
         self.play(Write(k_name), FadeOut(nk7), Write(nk8), run_time=1.0)
         self.wait(2.2)
 
+        # ------------------------------------------------------------
+        # 行列なのに足が 2 本より多い？ → 足を束ねると行列（2 階）
+        # ------------------------------------------------------------
+        cx = sum(xs[:3]) / 3
+        top_end, bot_end = 0.57, -0.57
+        y_bundle, y_thick = 1.1, 1.55
+
+        nk9 = VGroup(
+            Text("行列なのに足が多い？ → 上の足を束ねると列の添字", color=WHITE, font_size=23),
+            MathTex(r"j", color=GOLD, font_size=32),
+            Text("、下の足を束ねると行の添字", color=WHITE, font_size=23),
+            MathTex(r"i", color=GOLD, font_size=32),
+        ).arrange(RIGHT, buff=0.1)
+        self.fit(nk9)
+        nk9.move_to(nk8)
+
+        conv_up = VGroup(*[
+            Line([x, top_end, 0], [cx, y_bundle, 0], color=WHITE, stroke_width=3)
+            for x in xs[:3]
+        ])
+        conv_dn = VGroup(*[
+            Line([x, bot_end, 0], [cx, -y_bundle, 0], color=WHITE, stroke_width=3)
+            for x in xs[:3]
+        ])
+        thick_up = Line([cx, y_bundle, 0], [cx, y_thick, 0], color=WHITE, stroke_width=8)
+        thick_dn = Line([cx, -y_bundle, 0], [cx, -y_thick, 0], color=WHITE, stroke_width=8)
+        lab_j = MathTex(r"j = (n_1, n_2, \dots, n_D)", font_size=24, color=GOLD)
+        lab_j.next_to(thick_up, RIGHT, buff=0.12)
+        lab_i = MathTex(r"i = (m_1, m_2, \dots, m_D)", font_size=24, color=GOLD)
+        lab_i.next_to(thick_dn, RIGHT, buff=0.12)
+
+        self.play(FadeOut(nk8), Write(nk9), run_time=0.9)
         self.play(
-            FadeOut(nk1), FadeOut(nk8), FadeOut(k_name),
-            FadeOut(VGroup(*m_nodes[:3], m_bonds[0], m_bonds[1], m_blabs[0],
-                           m_legs_up, m_labs_up, m_legs_dn, m_labs_dn)),
+            Create(conv_up), Create(thick_up), ReplacementTransform(m_labs_up, lab_j),
+            run_time=1.0,
         )
-        self.remove(m_nodes[-1])
+        self.play(
+            Create(conv_dn), Create(thick_dn), ReplacementTransform(m_labs_dn, lab_i),
+            run_time=1.0,
+        )
+        self.wait(1.2)
+
+        # 鎖全体を 1 つのノードにまとめる = 足 2 本の行列
+        chain = VGroup(*m_nodes[:3], m_bonds[0], m_bonds[1], m_blabs[0],
+                       m_legs_up, m_legs_dn, conv_up, conv_dn)
+        chain_copy = chain.copy()
+        big_node = self.tn_node([cx, 0, 0], GREEN, r=0.3)
+        big = VGroup(
+            big_node,
+            Line([cx, 0.3, 0], [cx, y_bundle, 0], color=WHITE, stroke_width=3),
+            Line([cx, -0.3, 0], [cx, -y_bundle, 0], color=WHITE, stroke_width=3),
+        )
+        nk10 = VGroup(
+            Text("束ねて見れば、足 2 本 = 行列（2 階テンソル）", color=GREEN, font_size=24,
+                 weight=BOLD),
+            MathTex(r"\widehat{K}_{i,j}", color=GREEN, font_size=34),
+        ).arrange(RIGHT, buff=0.15)
+        self.fit(nk10)
+        nk10.move_to(nk9)
+        self.play(
+            ReplacementTransform(chain, big),
+            k_name.animate.next_to(big_node, LEFT, buff=0.25),
+            FadeOut(nk9), Write(nk10),
+            run_time=1.4,
+        )
+        # 変形済みの元の部品を取り除く
+        self.remove(*m_nodes, m_bonds, m_blabs, m_legs_up, m_legs_dn, conv_up, conv_dn)
+        self.wait(1.2)
+
+        # 具体例：D = 2, L = 3
+        ex = VGroup(
+            VGroup(
+                Text("例：", color=WHITE, font_size=22),
+                MathTex(r"D = 2,\ L = 3", color=WHITE, font_size=32),
+            ).arrange(RIGHT, buff=0.1),
+            VGroup(
+                MathTex(r"\widehat{K}_{i,\,j}", color=GREEN, font_size=34),
+                MathTex(r":\ 9 \times 9", color=WHITE, font_size=32),
+                Text("（足 2 本）", color=WHITE, font_size=20),
+            ).arrange(RIGHT, buff=0.1),
+            VGroup(
+                MathTex(r"\Updownarrow", color=GRAY, font_size=34),
+                Text("中身は同じ 81 個の数", color=GRAY, font_size=20),
+            ).arrange(RIGHT, buff=0.15),
+            VGroup(
+                MathTex(r"\widehat{K}_{(m_1,m_2),\,(n_1,n_2)}", color=GREEN, font_size=34),
+                MathTex(r":\ 3\times3\times3\times3", color=WHITE, font_size=32),
+                Text("（足 4 本）", color=WHITE, font_size=20),
+            ).arrange(RIGHT, buff=0.1),
+        ).arrange(DOWN, buff=0.28)
+        if ex.width > 4.8:
+            ex.scale_to_fit_width(4.8)
+        ex.move_to([4.35, 0, 0])
+        for row in ex:
+            self.play(FadeIn(row), run_time=0.6)
+        self.wait(1.0)
+
+        nk11 = Text(
+            "階数は「添字をどう区切って見るか」で決まる（束ねる・ばらす = reshape）",
+            color=GOLD, font_size=23, weight=BOLD,
+        )
+        self.fit(nk11)
+        nk11.move_to(nk10)
+        self.play(FadeOut(nk10), Write(nk11), run_time=0.9)
+        self.wait(1.8)
+
+        # ばらして小さなコアで扱う
+        nk12 = VGroup(
+            Text("保存・計算はばらして小さなコアで（各足の次元は", color=GREEN, font_size=23),
+            MathTex(r"L", color=GREEN, font_size=32),
+            Text("だけ）", color=GREEN, font_size=23),
+        ).arrange(RIGHT, buff=0.1)
+        self.fit(nk12)
+        nk12.move_to(nk11)
+        k_back = k_name.copy().move_to([-4.3, 0, 0])
+        self.play(
+            ReplacementTransform(big, chain_copy),
+            Transform(k_name, k_back),
+            FadeOut(nk11), Write(nk12),
+            run_time=1.4,
+        )
+        self.wait(2.0)
+
+        self.play(
+            FadeOut(nk1), FadeOut(nk12), FadeOut(k_name), FadeOut(ex),
+            FadeOut(chain_copy), FadeOut(thick_up), FadeOut(thick_dn),
+            FadeOut(lab_j), FadeOut(lab_i),
+        )
