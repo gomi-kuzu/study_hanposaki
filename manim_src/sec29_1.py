@@ -285,18 +285,64 @@ class TensorTrainEfficientComputation(Scene):
         self.fit(dm1)
         self.play(Write(dm1), run_time=0.8)
 
-        dm_eq = MathTex(
-            r"\begin{bmatrix} \boldsymbol{\psi}(\boldsymbol{x}_1) \\"
-            r"\boldsymbol{\psi}(\boldsymbol{x}_2) \\ \vdots \\"
-            r"\boldsymbol{\psi}(\boldsymbol{x}_N) \end{bmatrix}"
+        # 元のデータ行列：列が各データの辞書関数ベクトル
+        col_tex = [r"\boldsymbol{\psi}(\boldsymbol{x}_1)", r"\boldsymbol{\psi}(\boldsymbol{x}_2)",
+                   r"\cdots", r"\boldsymbol{\psi}(\boldsymbol{x}_N)"]
+        row_mat = Matrix([col_tex], h_buff=2.0, bracket_h_buff=0.2)
+        row_grp = VGroup(MathTex(r"\Psi_X =", color=WHITE), row_mat).arrange(RIGHT, buff=0.2)
+        row_grp.scale(0.8).move_to(UP * 0.9)
+        self.play(Write(row_grp), run_time=1.2)
+
+        row_brace = Brace(row_mat, DOWN, buff=0.1, color=WHITE)
+        row_brace_lab = Text("N 列（データ番号 n = 1, …, N）", font_size=20, color=WHITE)
+        row_brace_lab.next_to(row_brace, DOWN, buff=0.1)
+        self.play(GrowFromCenter(row_brace), FadeIn(row_brace_lab), run_time=0.7)
+
+        col_hl = SurroundingRectangle(row_mat.get_entries()[0], color=YELLOW, buff=0.08)
+        col_eq = MathTex(
+            r"\boldsymbol{\psi}(\boldsymbol{x}_n) = \begin{bmatrix} \psi_1(\boldsymbol{x}_n) \\"
+            r"\vdots \\ \psi_M(\boldsymbol{x}_n) \end{bmatrix}",
+            font_size=34, color=YELLOW,
+        )
+        col_txt = Text("各列は、辞書関数の値を並べた\n長さ M の縦ベクトル",
+                       font_size=22, color=WHITE, line_spacing=1.2)
+        col_grp = VGroup(col_txt, col_eq).arrange(RIGHT, buff=0.6)
+        col_grp.move_to(DOWN * 1.65)
+        self.play(Create(col_hl), Write(col_eq), FadeIn(col_txt), run_time=1.1)
+        self.wait(1.6)
+
+        # 列を順に取り出して縦に積む
+        stack_cap = Text("列を左から順に取り出して、縦に積み重ねる",
+                         color=GOLD, font_size=25, weight=BOLD)
+        stack_cap.move_to(DOWN * 2.35)
+        self.fit(stack_cap)
+        self.play(
+            FadeOut(dm1), FadeOut(row_brace), FadeOut(row_brace_lab),
+            FadeOut(col_hl), FadeOut(col_eq), FadeOut(col_txt),
+            row_grp.animate.scale(0.8).move_to(UP * 1.85),
+            run_time=0.8,
+        )
+
+        vec_lab = MathTex(r"\boldsymbol{\psi}_X =\mathrm{vec}(\Psi_X) =", color=WHITE)
+        stack = Matrix([[t] for t in col_tex[:2]] + [[r"\vdots"]] + [[col_tex[3]]],
+                       v_buff=0.75, element_alignment_corner=ORIGIN)
+        rhs = MathTex(
             r"= \begin{bmatrix} \psi_1(\boldsymbol{x}_1) \\ \vdots \\"
             r"\psi_M(\boldsymbol{x}_1) \\ \psi_1(\boldsymbol{x}_2) \\ \vdots \\"
             r"\psi_M(\boldsymbol{x}_N) \end{bmatrix}",
-            font_size=34, color=WHITE,
+            color=WHITE,
         )
+        dm_eq = VGroup(vec_lab, stack, rhs).arrange(RIGHT, buff=0.2)
         self.fit_height(dm_eq, 3.0)
-        dm_eq.shift(DOWN * 0.35)
-        self.play(Write(dm_eq), run_time=1.5)
+        dm_eq.move_to(DOWN * 0.35 + LEFT * 1.6)
+
+        self.play(Write(vec_lab), FadeIn(stack.get_brackets()), Write(stack_cap), run_time=0.8)
+        src = row_mat.get_entries()
+        dst = stack.get_entries()
+        for k in range(4):
+            self.play(TransformFromCopy(src[k], dst[k]), run_time=0.55)
+        self.wait(0.4)
+        self.play(Write(rhs), run_time=1.2)
         self.wait(0.4)
 
         dm_size = VGroup(
@@ -321,11 +367,11 @@ class TensorTrainEfficientComputation(Scene):
         )
         dm3.next_to(dm2, DOWN, buff=0.2)
         self.fit(dm3)
-        self.play(Write(dm2), run_time=0.8)
+        self.play(FadeOut(stack_cap), Write(dm2), run_time=0.8)
         self.play(Write(dm3), run_time=0.8)
         self.wait(2.0)
 
-        self.play(FadeOut(dm1), FadeOut(dm_eq), FadeOut(dm_size), FadeOut(dm2), FadeOut(dm3))
+        self.play(FadeOut(row_grp), FadeOut(dm_eq), FadeOut(dm_size), FadeOut(dm2), FadeOut(dm3))
         self.wait(0.3)
 
         # ============================================================
