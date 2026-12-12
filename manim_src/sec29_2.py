@@ -1201,10 +1201,10 @@ class KoopmanMatrixCompression(Scene):
         return nodes, bonds, bond_labels, legs, labels
 
     def network_koopman(self):
-        nk1 = Text("テンソル・トレイン形式は、足 3 本のノードを一列につないだ形",
+        nk1 = Text("テンソル・トレイン形式は、足 3 本のノード（＝コア）を一列につないだ形",
                    color=WHITE, font_size=24)
         self.fit(nk1)
-        nk1.shift(UP * 2.1)
+        nk1.shift(UP * 2.0)
         self.play(Write(nk1), run_time=0.8)
 
         xs = [-2.6, -1.3, 0.9, 2.2]
