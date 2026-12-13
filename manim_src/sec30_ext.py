@@ -108,7 +108,7 @@ class DualityInRobotics(Scene):
             r"=\alpha f(\boldsymbol{u})+\beta f(\boldsymbol{v})",
             font_size=36, color=WHITE,
         )
-        eq_f.move_to(DOWN * 1.65)
+        eq_f.move_to(DOWN * 1.75)
         self.play(Write(eq_f), run_time=1.0)
         self.wait(0.6)
 
@@ -125,7 +125,7 @@ class DualityInRobotics(Scene):
         self.play(Create(box), Write(dual_lab), run_time=0.7)
 
         d2 = self.mix(["このような関数が張る空間", r"$\mathcal{V}^{*}$",
-                       "を、", r"$\mathcal{V}$", "の", "双対ベクトル空間", "と呼ぶ"],
+                       "を、", r"$\mathcal{V}$", "の双対ベクトル空間と呼ぶ"],
                       size=25, color=GOLD, weight=BOLD)
         self.fit(d2)
         d2.move_to(DOWN * 2.55)
@@ -718,19 +718,18 @@ class DualityInRobotics(Scene):
         v0.move_to(UP * 1.9)
         self.play(Write(v0), run_time=0.9)
 
-        v1 = self.mix(["仮想変位", r"$\delta\boldsymbol{q}$",
-                       "に対し、各軸がする仕事と手先がする仕事が等しい"], size=22, color=GRAY)
+        v1 = self.mix(["仮想変位", r"$\delta\boldsymbol{q}$", "と", r"$\delta\boldsymbol{p}$",
+                       "に対し、各軸がする仕事と手先への外力（手先力の反力）がする仕事を", r"W", "とする"], size=22, color=GRAY)
         self.fit(v1)
         v1.move_to(UP * 1.1)
-        e1 = MathTex(r"\boldsymbol{\tau}^{\top}\delta\boldsymbol{q}"
-                     r" = \boldsymbol{F}^{\top}\delta\boldsymbol{p},\qquad"
+        e1 = MathTex(r"\boldsymbol{\tau}^{\top}\delta\boldsymbol{q}-\boldsymbol{F}^{\top}\delta\boldsymbol{p}=W,\qquad",
                      r"\delta\boldsymbol{p} = J\,\delta\boldsymbol{q}",
                      font_size=40, color=WHITE)
         e1.move_to(UP * 0.25)
         e2 = VGroup(
             MathTex(r"\Rightarrow\ (\boldsymbol{\tau} - J^{\top}\boldsymbol{F})^{\top}"
                     r"\delta\boldsymbol{q} = 0", font_size=40, color=WHITE),
-            self.mix(["（任意の", r"$\delta\boldsymbol{q}$", "について）"], size=20, color=GRAY),
+            self.mix(["（実際の仕事", r"$W$", "は0なので）"], size=20, color=GRAY),
         ).arrange(RIGHT, buff=0.3)
         e2.move_to(DOWN * 0.75)
         e3 = MathTex(r"\Rightarrow\ \boldsymbol{\tau} = J^{\top}\boldsymbol{F}",
@@ -746,9 +745,9 @@ class DualityInRobotics(Scene):
         self.play(Write(e3), Create(e3_box), run_time=0.9)
 
         v2 = Text("線形代数（双対空間と転置）の見方と、力学の原理が同じ式にたどり着く",
-                  font_size=23, color=TEAL)
+                  font_size=23, color=YELLOW, weight=BOLD)
         self.fit(v2)
-        v2.move_to(DOWN * 2.9)
+        v2.move_to(DOWN * 2.7)
         self.play(Write(v2), run_time=0.9)
         self.wait(2.0)
 
