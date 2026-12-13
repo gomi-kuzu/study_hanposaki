@@ -49,7 +49,7 @@ class DualityInRobotics(Scene):
     # Part 1: 双対ベクトル空間の定義
     # ================================================================
     def part_dual_definition(self, title):
-        self.subtitle = Text("双対ベクトル空間とは", font_size=28, color=BLUE)
+        self.subtitle = Text("導入：双対ベクトル空間とは", font_size=28, color=BLUE)
         self.subtitle.next_to(title, DOWN)
         self.play(Write(self.subtitle), run_time=0.6)
         self.wait(0.3)
@@ -61,7 +61,7 @@ class DualityInRobotics(Scene):
         d1.move_to(UP * 2.0)
         self.play(Write(d1), run_time=1.0)
 
-        yd = -0.2
+        yd = -0.4
         V_ell = Ellipse(width=3.0, height=2.0, color=BLUE_B, stroke_width=3)
         V_ell.set_fill(BLUE_B, 0.12).move_to([-3.8, yd, 0])
         V_lab = MathTex(r"\mathcal{V}", font_size=42, color=BLUE_B)
@@ -108,7 +108,7 @@ class DualityInRobotics(Scene):
             r"=\alpha f(\boldsymbol{u})+\beta f(\boldsymbol{v})",
             font_size=36, color=WHITE,
         )
-        eq_f.move_to(DOWN * 1.75)
+        eq_f.move_to(DOWN * 1.75 + RIGHT * 1.5)
         self.play(Write(eq_f), run_time=1.0)
         self.wait(0.6)
 
