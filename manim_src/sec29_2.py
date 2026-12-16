@@ -1163,7 +1163,7 @@ class KoopmanMatrixCompression(Scene):
         self.play(Write(nc2), run_time=0.7)
         self.wait(0.6)
         nc3 = VGroup(
-            Text("つながずに並べると外積（クロネッカー積）→ 教科書の", color=TEAL, font_size=22),
+            Text("つながずに並べると外積（テンソル積）→ 教科書の", color=TEAL, font_size=22),
             MathTex(r"\boldsymbol{q}\,\boldsymbol{p}^{\top}", color=TEAL, font_size=32),
             Text("の形", color=TEAL, font_size=22),
         ).arrange(RIGHT, buff=0.1)
