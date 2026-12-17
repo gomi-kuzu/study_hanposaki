@@ -324,7 +324,7 @@ class DualityInRobotics(Scene):
     # Part 3: 線形写像と転置
     # ================================================================
     def part_transpose(self):
-        sub = Text("双対ベクトル空間の面白い性質", font_size=28, color=GOLD)
+        sub = Text("ある条件を満たした双対ベクトル空間の面白い性質", font_size=28, color=GOLD)
         sub.move_to(self.subtitle)
         self.play(Transform(self.subtitle, sub), run_time=0.5)
 
@@ -455,7 +455,7 @@ class DualityInRobotics(Scene):
         self.play(Write(eq1), run_time=0.9)
         self.play(FadeIn(l_p), FadeIn(l_q), FadeIn(l_J), run_time=0.6)
 
-        r2 = Text("関節速度空間と手先速度空間を、ヤコビ行列 J が結ぶ", font_size=23,
+        r2 = Text("関節速度空間と手先速度空間を、ヤコビ行列 J が結ぶ", font_size=24,
                   color=WHITE)
         self.fitw(r2, W)
         r2.move_to([RX, -0.75, 0])
@@ -463,7 +463,7 @@ class DualityInRobotics(Scene):
         self.wait(1.2)
 
         # Δt をかける
-        r3 = self.mix(["両辺に微小時間", r"$\Delta t$", "をかけても、等式は成り立つ"], size=23)
+        r3 = self.mix(["両辺に微小時間", r"$\Delta t$", "をかけても、等式は成り立つ"], size=24)
         self.fitw(r3, W)
         r3.move_to([RX, -1.65, 0])
         eq2 = MathTex(r"\Delta t\,\dot{\boldsymbol{p}}", "=", "J",
@@ -476,7 +476,7 @@ class DualityInRobotics(Scene):
         self.play(ReplacementTransform(eq1, eq2), FadeOut(l_p), FadeOut(l_q), FadeOut(l_J),
                   run_time=1.0)
         r4 = Text("Δt をかけた各ベクトル（微小な移動量）も、依然もとの空間の元",
-                  font_size=22, color=GRAY)
+                  font_size=23, color=GRAY)
         self.fitw(r4, W)
         r4.move_to([RX, -2.4, 0])
         self.play(FadeIn(r4), run_time=0.6)
@@ -505,7 +505,7 @@ class DualityInRobotics(Scene):
         self.play(Write(w0), run_time=0.7)
 
         w1 = self.mix([r"$\boldsymbol{\tau}^{\top}(\Delta t\,\dot{\boldsymbol{q}})$",
-                       "：各軸トルクがする仕事"], size=23)
+                       "：各軸トルクがする仕事"], size=24)
         w1[0].set_color(RED)
         self.fitw(w1, W)
         w1.move_to([RX, 0.1, 0])
@@ -518,14 +518,14 @@ class DualityInRobotics(Scene):
         self.wait(0.6)
 
         w2 = self.mix([r"$\boldsymbol{F}^{\top}(\Delta t\,\dot{\boldsymbol{p}})$",
-                       "：手先レンチがする仕事"], size=23)
+                       "：手先レンチがする仕事"], size=24)
         w2[0].set_color(RED)
         self.fitw(w2, W)
         w2.move_to([RX, -0.75, 0])
         self.play(ReplacementTransform(dp, F), ReplacementTransform(dp_l, F_l), Write(w2),
                   run_time=1.0)
-        w3 = Text("レンチ F：並進力と回転力（モーメント）を合わせたもの",
-                  font_size=20, color=GRAY)
+        w3 = Text("※レンチ F：並進力と回転力（モーメント）を合わせたもの",
+                  font_size=23, color=GRAY)
         self.fitw(w3, W)
         w3.move_to([RX, -1.5, 0])
         self.play(FadeIn(w3), run_time=0.6)
@@ -684,7 +684,7 @@ class DualityInRobotics(Scene):
         sub.move_to(self.subtitle)
         self.play(Transform(self.subtitle, sub), run_time=0.5)
 
-        v0 = Text("ちなみにこの関係は、「仮想仕事の原理」を使っても導ける",
+        v0 = Text("ちなみにこの関係は、力学の「仮想仕事の原理」を使っても導ける",
                   font_size=25, color=WHITE)
         self.fit(v0)
         v0.move_to(UP * 1.9)
