@@ -329,76 +329,47 @@ class DualityInRobotics(Scene):
         self.play(Transform(self.subtitle, sub), run_time=0.5)
 
         S = self.generic_square()
-        msg_y = DOWN * 3.35
+        msg_y = DOWN * 2.6
 
         m1 = self.mix(["標準基底で定義した2つのベクトル空間", r"$\mathcal{A},\mathcal{B}$",
-                       "の間に線形写像", "$K$", "があるとする"], size=23)
+                       "の間に線形写像", "$K$", "があるとする"], size=24)
         self.fit(m1)
         m1.move_to(msg_y)
         self.play(Write(m1), run_time=0.9)
         self.play(FadeIn(S["nodes"][0]), FadeIn(S["nodes"][1]), run_time=0.6)
         self.play(GrowArrow(S["k"][0]), Write(S["k"][1]), run_time=0.6)
         self.play(Write(S["top_eq"]), run_time=0.7)
-        self.wait(0.8)
+        self.wait(1)
 
         m2 = self.mix(["それぞれに標準内積で双対ベクトル空間", r"$\mathcal{C},\mathcal{D}$",
-                       "を定義する"], size=23)
+                       "を定義する"], size=24)
         self.fit(m2)
         m2.move_to(msg_y)
         self.play(FadeOut(m1), Write(m2), run_time=0.8)
         self.play(FadeIn(S["nodes"][3]), Create(S["pairs"][1][0]), FadeIn(S["pairs"][1][1]),
                   run_time=0.8)
-        self.play(FadeIn(S["nodes"][2]), Create(S["pairs"][0][0]), FadeIn(S["pairs"][0][1]),
-                  run_time=0.8)
         self.wait(0.8)
 
-        m3 = self.mix(["$\\boldsymbol{c}$", "が", "$\\boldsymbol{a}$",
-                       "に返すスカラを、", "$\\boldsymbol{b}$", "の言葉で書き直すと…"],
-                      size=23)
-        self.fit(m3)
-        m3.move_to(msg_y)
-        self.play(FadeOut(m2), Write(m3), run_time=0.8)
-
-        eq = MathTex(
-            r"\boldsymbol{c}^{\top}\boldsymbol{a}", "=",
-            r"\boldsymbol{c}^{\top}K\boldsymbol{b}", "=",
-            r"(K^{\top}\boldsymbol{c})^{\top}\boldsymbol{b}", "=",
-            r"\boldsymbol{d}^{\top}\boldsymbol{b}",
-            font_size=40, color=WHITE,
-        )
-        eq.move_to(DOWN * 2.05)
-        n2 = MathTex(r"(AB)^{\top} = B^{\top}A^{\top}", font_size=24,
-                     color=GRAY).next_to(eq[4], DOWN, buff=0.15)
-        n3 = MathTex(r"\boldsymbol{d} := K^{\top}\boldsymbol{c}", font_size=26,
-                     color=GOLD).next_to(eq[6], DOWN, buff=0.15)
-        # \text{を代入} は日本語なので Text に置き換え
-        n1 = VGroup(
-            Text("を代入", font_size=16, color=GRAY),
-        ).arrange(RIGHT, buff=0.06).next_to(eq[2], DOWN, buff=0.15)
-
-        self.play(TransformFromCopy(S["pairs"][1][1][0], eq[0]), run_time=0.8)
-        self.play(Write(eq[1]), TransformFromCopy(S["top_eq"], eq[2]), FadeIn(n1), run_time=1.0)
-        self.wait(0.5)
-        self.play(Write(eq[3]), Write(eq[4]), FadeIn(n2), run_time=1.0)
-        self.wait(0.5)
-        self.play(Write(eq[5]), Write(eq[6]), FadeIn(n3), run_time=1.0)
-        self.play(Indicate(eq[6], color=GOLD), Indicate(S["pairs"][0][1][0], color=GOLD),
-                  run_time=1.0)
-        self.wait(0.5)
-
-        # d = K^T c を図に戻す
-        self.play(TransformFromCopy(n3, S["bot_eq"]), run_time=1.0)
-        self.play(GrowArrow(S["kt"][0]), Write(S["kt"][1]), run_time=0.7)
-        self.wait(0.4)
-
-        m4 = self.mix(["新しい2つの空間", r"$\mathcal{C},\mathcal{D}$", "は、転置行列",
+        m4 = self.mix(["すると、新しい2つの空間", r"$\mathcal{C},\mathcal{D}$", "は、", r"$K$", "の転置行列",
                        r"$K^{\top}$", "で結ばれる（向きは逆）"],
                       size=24, color=GOLD, weight=BOLD)
         self.fit(m4)
         m4.move_to(msg_y)
+        self.play(FadeIn(S["nodes"][2]), Create(S["pairs"][0][0]), FadeIn(S["pairs"][0][1]),
+                  run_time=0.8)
+        self.wait(0.6)
+
+        self.play(FadeOut(m2), Write(m4), run_time=1.0)
+        self.wait(0.4)
+
+        # 双対側を K^T で結ぶ
+        self.play(GrowArrow(S["kt"][0]), Write(S["kt"][1]), run_time=0.7)
+        self.play(Write(S["bot_eq"]), run_time=0.8)
+        self.wait(0.8)
+
         box_t = SurroundingRectangle(S["top_eq"], color=YELLOW, buff=0.1)
         box_b = SurroundingRectangle(S["bot_eq"], color=YELLOW, buff=0.1)
-        self.play(FadeOut(m3), Write(m4), Create(box_t), Create(box_b), run_time=1.0)
+        self.play(Create(box_t), Create(box_b), run_time=1.0)
         self.play(Indicate(S["k"]), Indicate(S["kt"]), run_time=1.0)
         self.wait(1.8)
 
@@ -409,7 +380,7 @@ class DualityInRobotics(Scene):
         self.play(FadeOut(m4), Write(m5), run_time=0.9)
         self.wait(1.6)
 
-        self.play(FadeOut(VGroup(*S.values(), eq, n1, n2, n3, box_t, box_b, m5)))
+        self.play(FadeOut(VGroup(*S.values(), box_t, box_b, m5)))
         self.wait(0.3)
 
     # ================================================================
@@ -638,7 +609,8 @@ class DualityInRobotics(Scene):
         self.play(Create(box), run_time=0.5)
         self.wait(2.0)
 
-        self.play(FadeOut(VGroup(*G.values(), Rb["caps"], Rb["kt"], Rb["bot_eq"], box,
+        self.play(FadeOut(VGroup(G["nodes"], G["k"], G["top_eq"], G["pairs"],
+                                 Rb["caps"], Rb["kt"], Rb["bot_eq"], box,
                                  m1, m2, m3)))
         self.wait(0.3)
 
