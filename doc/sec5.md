@@ -47,6 +47,9 @@
 
 ## 29.2
 ### クープマン行列を圧縮する話
-<div><video controls src="https://github.com/user-attachments/assets/96020739-a353-4f4c-9abb-e44b73d22e24"></video></div>
+<div><video controls src="https://github.com/user-attachments/assets/295f6576-deca-4177-acb1-d7d1029a11ae"></video></div>
 
+# 第30話
+## おまけ
+### ロボティクスで出てくる双対性の例の話
 <!-- <div><video controls src=""></video></div> -->
