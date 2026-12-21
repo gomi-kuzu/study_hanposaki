@@ -55,8 +55,7 @@ class DualityInRobotics(Scene):
         self.wait(0.3)
 
         d1 = self.mix(["ベクトル空間", r"$\mathcal{V}$",
-                       "の任意の元を入力として、スカラを返す（線形な）関数", "$f$",
-                       "を考える"], size=24)
+                       "の任意の元を入力として、スカラを返す（線形な）関数を考える"], size=24)
         self.fit(d1)
         d1.move_to(UP * 2.0)
         self.play(Write(d1), run_time=1.0)
@@ -124,7 +123,7 @@ class DualityInRobotics(Scene):
         dual_lab.next_to(box, RIGHT, buff=0.15)
         self.play(Create(box), Write(dual_lab), run_time=0.7)
 
-        d2 = self.mix(["このような関数が張る空間", r"$\mathcal{V}^{*}$",
+        d2 = self.mix(["このような関数達が張る空間", r"$\mathcal{V}^{*}$",
                        "を、", r"$\mathcal{V}$", "の双対ベクトル空間と呼ぶ"],
                       size=25, color=GOLD, weight=BOLD)
         self.fit(d2)
@@ -142,9 +141,9 @@ class DualityInRobotics(Scene):
     # Part 1b: もとの空間は何でもよい
     # ================================================================
     def part_any_space(self):
-        sub = Text("もとのベクトル空間は何でもよい", font_size=28, color=BLUE)
-        sub.move_to(self.subtitle)
-        self.play(Transform(self.subtitle, sub), run_time=0.5)
+        # sub = Text("もとのベクトル空間は何でもよい", font_size=28, color=BLUE)
+        # sub.move_to(self.subtitle)
+        # self.play(Transform(self.subtitle, sub), run_time=0.5)
 
         t1 = Text("もとの空間は、ベクトル空間の定義を満たしていれば何でもよい",
                   font_size=25, color=WHITE)
@@ -423,7 +422,7 @@ class DualityInRobotics(Scene):
         arm, O, J1, P = self.robot_arm()
         self.play(FadeIn(arm), run_time=0.8)
 
-        r1 = Text("2話や16〜18話のおまけ資料：微分運動学", font_size=24, color=WHITE)
+        r1 = Text("2話や16〜18話のおまけ資料で扱った微分運動学", font_size=24, color=WHITE)
         self.fitw(r1, W)
         r1.move_to([RX, 1.9, 0])
         self.play(Write(r1), run_time=0.8)
@@ -463,7 +462,7 @@ class DualityInRobotics(Scene):
         self.wait(1.2)
 
         # Δt をかける
-        r3 = self.mix(["両辺に微小時間", r"$\Delta t$", "をかけても、等式は成り立つ"], size=24)
+        r3 = self.mix(["この式の両辺に微小時間", r"$\Delta t$", "をかけても、等式は成り立つ"], size=24)
         self.fitw(r3, W)
         r3.move_to([RX, -1.65, 0])
         eq2 = MathTex(r"\Delta t\,\dot{\boldsymbol{p}}", "=", "J",
@@ -475,8 +474,8 @@ class DualityInRobotics(Scene):
         self.play(Write(r3), run_time=0.8)
         self.play(ReplacementTransform(eq1, eq2), FadeOut(l_p), FadeOut(l_q), FadeOut(l_J),
                   run_time=1.0)
-        r4 = Text("Δt をかけた各ベクトル（微小な移動量）も、依然もとの空間の元",
-                  font_size=23, color=GRAY)
+        r4 = Text("スカラをかけた各ベクトルも、依然もとの空間の元",
+                  font_size=24, color=GRAY)
         self.fitw(r4, W)
         r4.move_to([RX, -2.4, 0])
         self.play(FadeIn(r4), run_time=0.6)
@@ -496,11 +495,11 @@ class DualityInRobotics(Scene):
         tau2 = self.joint_arc(J1, 5, 110, 0.45, RED)
         tau1_l = MathTex(r"\tau_1", font_size=30, color=RED).move_to(dq1_l)
         tau2_l = MathTex(r"\tau_2", font_size=30, color=RED).move_to(dq2_l)
-        F = Arrow(P, P + np.array([0.95, 0.35, 0]), buff=0, color=RED, stroke_width=4)
+        F = Arrow(P, P + np.array([0.45, 0.95, 0]), buff=0, color=RED, stroke_width=4)
         F_l = MathTex(r"\boldsymbol{F}", font_size=34, color=RED)
         F_l.next_to(F.get_end(), RIGHT, buff=0.1)
 
-        w0 = Text("力 × 移動量 ＝ 仕事", font_size=26, color=GOLD, weight=BOLD)
+        w0 = Text("ここで、仕事＝(力 × 移動量)を考えてみる", font_size=26, color=GOLD, weight=BOLD)
         w0.move_to([RX, 0.95, 0])
         self.play(Write(w0), run_time=0.7)
 
@@ -531,7 +530,7 @@ class DualityInRobotics(Scene):
         self.play(FadeIn(w3), run_time=0.6)
         self.wait(1.2)
 
-        w4 = Text("仕事を「関数の返り値」とみれば…", font_size=25, color=GOLD, weight=BOLD)
+        w4 = Text("この仕事を「関数の返り値」とみれば…", font_size=25, color=GOLD, weight=BOLD)
         self.fitw(w4, W)
         w4.move_to([RX, -2.5, 0])
         self.play(Write(w4), run_time=0.8)
@@ -618,7 +617,7 @@ class DualityInRobotics(Scene):
     # Part 5: 静力学と双対性
     # ================================================================
     def part_statics(self):
-        sub = Text("静力学の式と「双対性」", font_size=28, color=GOLD)
+        sub = Text("出てきた式と「双対性」", font_size=28, color=GOLD)
         sub.move_to(self.subtitle)
         self.play(Transform(self.subtitle, sub), run_time=0.5)
 
@@ -634,7 +633,7 @@ class DualityInRobotics(Scene):
         s1 = Text("外力と各軸トルクの釣り合い関係を表す「静力学」の式",
                   font_size=25, color=WHITE)
         s1.move_to(DOWN * 0.3)
-        s2 = Text("→ 力制御などで利用される", font_size=24, color=GREEN)
+        s2 = Text("→ ロボットの運動方程式に外力の項を加える際などに利用される", font_size=24, color=GREEN)
         s2.move_to(DOWN * 1.1)
         self.play(Write(s1), run_time=0.9)
         self.play(Write(s2), run_time=0.7)
