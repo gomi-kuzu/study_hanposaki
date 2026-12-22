@@ -630,7 +630,7 @@ class DualityInRobotics(Scene):
         st_box = SurroundingRectangle(st, color=YELLOW, buff=0.2)
         self.play(Write(st), Create(st_box), run_time=1.0)
 
-        s1 = Text("外力と各軸トルクの釣り合い関係を表す「静力学」の式",
+        s1 = Text("外力(手先レンチの反力)と各軸トルクの釣り合い関係を表す「静力学」の式",
                   font_size=25, color=WHITE)
         s1.move_to(DOWN * 0.3)
         s2 = Text("→ ロボットの運動方程式に外力の項を加える際などに利用される", font_size=24, color=GREEN)
@@ -652,7 +652,7 @@ class DualityInRobotics(Scene):
         left = column(-3.4, "微分運動学", GREEN, r"\dot{\boldsymbol{p}} = J\,\dot{\boldsymbol{q}}",
                       "関節速度 → 手先速度")
         right = column(3.4, "静力学", RED, r"\boldsymbol{\tau} = J^{\top}\boldsymbol{F}",
-                       "手先レンチ → 関節トルク")
+                       "外力 → 関節トルク")
         mid = VGroup(
             MathTex(r"\Longleftrightarrow", font_size=56, color=GOLD),
             Text("双対", font_size=24, color=GOLD, weight=BOLD),
@@ -690,7 +690,7 @@ class DualityInRobotics(Scene):
         self.play(Write(v0), run_time=0.9)
 
         v1 = self.mix(["仮想変位", r"$\delta\boldsymbol{q}$", "と", r"$\delta\boldsymbol{p}$",
-                       "に対し、各軸がする仕事と手先への外力（手先力の反力）がする仕事を", r"W", "とする"], size=22, color=GRAY)
+                       "に対し、各軸がする仕事と手先への外力（", r"$-F$", "）がする仕事を", r"W", "とする"], size=22, color=GRAY)
         self.fit(v1)
         v1.move_to(UP * 1.1)
         e1 = MathTex(r"\boldsymbol{\tau}^{\top}\delta\boldsymbol{q}-\boldsymbol{F}^{\top}\delta\boldsymbol{p}=W,\qquad",
