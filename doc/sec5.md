@@ -52,4 +52,4 @@
 # 第30話
 ## おまけ
 ### ロボティクスで出てくる双対性の例の話
-<div><video controls src="https://github.com/user-attachments/assets/da76484e-ecda-48b4-82ac-97016011ab9b"></video></div>
+<div><video controls src="https://github.com/user-attachments/assets/ae7dfbef-db97-479d-b8f2-84e99a8c6321"></video></div>
