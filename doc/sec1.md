@@ -83,7 +83,7 @@
 ## 3.2
 ### 内積を使った尺度の話とか
 
-<div><video controls src="https://github.com/user-attachments/assets/1c16e934-ab06-485c-a578-b15748285825"/video></div>
+<div><video controls src="https://github.com/user-attachments/assets/ad46693f-4d0e-43e0-9891-f4347ba63455"/video></div>
 
 <div><video controls src="https://github.com/user-attachments/assets/00369cc0-3961-4433-9fcd-bb08bb4c4985"/video></div>
 
